@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Array Manager</title>
+    <style>
+        /* inlined from style.css */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            /* Lighter, modern background */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            /* Softer corners */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            /* Modern shadow */
+            width: 100%;
+            /* Ensure it respects max-width */
+        }
+
+        h1 {
+            color: #007bff;
+            /* Primary blue color */
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px double #007bff;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            font-size: 1.3em;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 25px 0;
+        }
+
+        /* Section for inputs and buttons */
+        .array-section {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* Space between elements in the row */
+        }
+
+        label {
+            width: 120px;
+            font-weight: bold;
+            color: #555;
+            flex-shrink: 0;
+            /* Prevent label from shrinking */
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            /* Allow input to fill remaining space */
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            transition: border-color 0.2s;
+            min-width: 0;
+            /* Fix flex issue on some browsers */
+        }
+
+        input[type="text"]:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            flex-shrink: 0;
+            /* Prevents button from shrinking */
+            font-weight: bold;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+        }
+
+        /* Array Display */
+        #array-display {
+            background: #e9ecef;
+            /* Light grey background for array */
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 24px;
+            border: 1px solid #ced4da;
+        }
+
+        #array-content {
+            font-size: 1.1em;
+            font-family: 'Courier New', Courier, monospace;
+            /* Monospace for array content */
+            color: #333;
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+            /* Ensures long strings/arrays don't overflow */
+        }
+
+        /* Message/Result Styling */
+        .result-row {
+            margin-top: -5px;
+            margin-bottom: 15px;
+            padding-left: 130px;
+            /* Aligns the message box under the input field, past the label */
+            min-height: 20px;
+        }
+
+        /* Special alignment for the 'Set Array Size' message since its label is shorter */
+        #size-message-container,
+        #add-element-message-container {
+            padding-left: 0;
+            /* Let it span the full width of the container */
+        }
+
+        .message,
+        .error {
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+
+        h4 {
+            color: #000000;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* Success Message */
+        .message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-left: 5px solid #155724;
+        }
+
+        /* Error Message */
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-left: 5px solid #721c24;
+        }
+
+        .result-row {
+            margin-top: -5px;
+            margin-bottom: 15px;
+            padding-left: 0px;
+            /* This handles alignment for the new index inputs */
+            min-height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Dynamic Array Manager</h1>
+
+        <h2>1. Set Array Size</h2>
+        <div class="array-section">
+            <label for="array-size-input">Enter Array Size:</label>
+            <input type="text" id="array-size-input" placeholder="e.g., 5" size="10">
+            <button id="set-size-btn" class="btn">Set Size</button>
+        </div>
+        <div id="size-message-container" class="result-row"></div>
+
+        <hr>
+
+        <h2>2. Add Elements</h2>
+        <div class="array-section">
+            <label for="element-input">Add Element:</label>
+            <input type="text" id="element-input" placeholder="e.g., hello, 10, [1, 2]" size="30" disabled>
+            <button id="add-element-btn" class="btn">Enter Element</button>
+        </div>
+        <div id="add-element-message-container" class="result-row"></div>
+
+        <hr>
+
+        <h2>3. Live Array State</h2>
+        <div id="max-size-display-text"
+            style="text-align: center; margin-bottom: 15px; font-weight: bold; color: #555;">
+            Max Size: <span id="max-size-display">Not Set</span>
+        </div>
+        <div id="array-display">
+            <pre id="array-content">[]</pre>
+        </div>
+
+        <hr>
+
+        <h2>4. Check if Element at Index is an Array</h2>
+        <div class="array-section">
+            <label for="index-check-input">Enter Index:</label>
+            <input type="text" id="index-check-input" placeholder="e.g., 0" size="10" disabled>
+            <button id="check-index-btn" class="btn">Check Index</button>
+        </div>
+        <div id="index-check-message-container" class="result-row"></div>
+
+        <hr>
+
+        <h2>5. Remove Element by Index</h2>
+        <div class="array-section">
+            <label for="remove-index-input">Enter Index:</label>
+            <input type="text" id="remove-index-input" placeholder="e.g., 2" size="10" disabled>
+            <button id="remove-element-btn" class="btn">Remove Element</button>
+        </div>
+        <div id="remove-element-message-container" class="result-row"></div>
+    </div>
+
+    <script>
+        // inlined from script.js
+        // Global variables for the array and its size
+        let arraySize = null;
+        let myArray = [];
+
+        // --- Utility Functions ---
+
+        /** Clears all message containers */
+        function clearMessages() {
+            document.getElementById('size-message-container').innerHTML = '';
+            document.getElementById('add-element-message-container').innerHTML = '';
+            document.getElementById('index-check-message-container').innerHTML = '';
+            document.getElementById('remove-element-message-container').innerHTML = ''; // ⭐ NEW ⭐
+        }
+
+        /** Displays a success message */
+        function showMessage(containerId, text) {
+            document.getElementById(containerId).innerHTML = `<div class="message">${text}</div>`;
+        }
+
+        /** Displays an error message */
+        function showError(containerId, text) {
+            document.getElementById(containerId).innerHTML = `<div class="error">${text}</div>`;
+        }
+
+        /** Updates the live array display (Part 8) */
+        function updateArrayDisplay() {
+            // Converts any non-string elements (like objects, arrays) to a readable string format
+            const content = myArray.map(item => {
+                if (typeof item === 'object' && item !== null) {
+                    // Use JSON.stringify for better representation of arrays/objects
+                    return JSON.stringify(item);
+                }
+                // Wrap strings in quotes for clarity
+                return typeof item === 'string' ? `"${item}"` : String(item);
+            }).join(', ');
+
+            document.getElementById('array-content').textContent = `[${content}]`;
+        }
+
+        // --- Event Handlers ---
+
+        // 1. Set Array Size Handler (Part 1 & 2)
+        document.getElementById('set-size-btn').addEventListener('click', () => {
+            clearMessages(); // Clear previous messages
+            const sizeInput = document.getElementById('array-size-input').value;
+            const size = parseInt(sizeInput);
+
+            // Check if input is a valid positive integer (Part 2: validation)
+            if (isNaN(size) || size <= 0 || !Number.isInteger(parseFloat(sizeInput))) {
+                showError('size-message-container', '🛑 Error: Array size must be a positive whole number.');
+                arraySize = null;
+                document.getElementById('max-size-display').textContent = 'Not Set';
+                return;
+            }
+
+            // Successfully set the size (Part 2: success)
+            arraySize = size;
+            myArray = []; // Reset array
+            document.getElementById('max-size-display').textContent = arraySize;
+            showMessage('size-message-container', `✅ Success: Array size set to ${arraySize}. You can now add elements.`);
+            updateArrayDisplay();
+
+            // Enable element addition and index checking (Part 3 & 9 setup)
+            document.getElementById('element-input').disabled = false;
+            document.getElementById('add-element-btn').disabled = false;
+            document.getElementById('index-check-input').disabled = false;
+            document.getElementById('check-index-btn').disabled = false;
+            document.getElementById('remove-index-input').disabled = false; // ⭐ NEW: Enable Remove Input ⭐
+            document.getElementById('remove-element-btn').disabled = false; // ⭐ NEW: Enable Remove Button ⭐
+        });
+
+        // 2. Add Element Handler (Part 3-7)
+        document.getElementById('add-element-btn').addEventListener('click', () => {
+            document.getElementById('add-element-message-container').innerHTML = ''; // Clear previous add message
+            const elementInput = document.getElementById('element-input');
+            const elementValue = elementInput.value.trim();
+
+            if (arraySize === null) {
+                showError('add-element-message-container', '🛑 Error: Please set the array size first.');
+                return;
+            }
+
+            // Part 7: Truncation Check (Array full)
+            if (myArray.length >= arraySize) {
+                showError('add-element-message-container', `🚫 Truncated Error: Array is already full! (Max size: ${arraySize})`);
+                elementInput.value = ''; // Clear input
+                return;
+            }
+
+            if (elementValue === '') {
+                showError('add-element-message-container', '🛑 Error: Element cannot be empty.');
+                return;
+            }
+
+            let elementToAdd;
+            try {
+                // Attempt to parse the input as a number, boolean, object, or array
+                elementToAdd = JSON.parse(elementValue);
+
+                // If it was successfully parsed as a non-string type, elementToAdd is the parsed value.
+                // If it was successfully parsed as a string (e.g., if user entered '"string"'), it remains the parsed string.
+            } catch (e) {
+                // If parsing fails (e.g., user entered 'simple string' without quotes), treat it as a literal string.
+                elementToAdd = elementValue;
+            }
+
+            // Part 6: Success
+            const index = myArray.length;
+            myArray.push(elementToAdd);
+            showMessage('add-element-message-container', `✅ Success: Element entered at index **${index}**.`);
+
+            elementInput.value = ''; // Clear input field
+            updateArrayDisplay(); // Update live state (Part 8)
+        });
+
+        // 3. Index Check Handler (Part 9)
+        document.getElementById('check-index-btn').addEventListener('click', () => {
+            document.getElementById('index-check-message-container').innerHTML = ''; // Clear previous check message
+            const indexInput = document.getElementById('index-check-input').value;
+            const index = parseInt(indexInput);
+
+            if (arraySize === null || myArray.length === 0) {
+                showError('index-check-message-container', '🛑 Error: Please set the array size and add elements first.');
+                return;
+            }
+
+            // Part 9: Incorrect Index Error
+            if (isNaN(index) || index < 0 || index >= myArray.length) {
+                showError('index-check-message-container', `🛑 Error: Incorrect index '${indexInput}'. Valid indices are from 0 to ${myArray.length - 1}.`);
+                return;
+            }
+
+            // Part 9: isArray check
+            const element = myArray[index];
+            const isAnArray = Array.isArray(element);
+
+            // Stringify for clear display of complex types
+            const elementValueString = JSON.stringify(element);
+
+            const resultMessage = isAnArray
+                ? `🎉 At index **${index}**, the element **is an Array**!`
+                : `❌ At index **${index}**, the element is **NOT an Array**. It is a **${typeof element}** (Value: ${elementValueString})`;
+
+            showMessage('index-check-message-container', resultMessage);
+        });
+
+        // ⭐ 4. Remove Element by Index Handler (NEW) ⭐
+        document.getElementById('remove-element-btn').addEventListener('click', () => {
+            document.getElementById('remove-element-message-container').innerHTML = ''; // Clear previous message
+            const indexInput = document.getElementById('remove-index-input').value;
+            const index = parseInt(indexInput);
+
+            if (myArray.length === 0) {
+                showError('remove-element-message-container', '🛑 Error: Array is empty. Nothing to remove.');
+                return;
+            }
+
+            // Validation: Check for incorrect index (not a number, negative, or out of bounds)
+            if (isNaN(index) || index < 0 || index >= myArray.length) {
+                showError('remove-element-message-container', `🛑 Error: Incorrect index '${indexInput}'. Valid indices are from 0 to ${myArray.length - 1}.`);
+                return;
+            }
+
+            // Successful removal using splice(index, 1)
+            const removedElement = myArray.splice(index, 1);
+
+            showMessage('remove-element-message-container', `✅ Success: Element **removed at index ${index}**.`);
+
+            document.getElementById('remove-index-input').value = ''; // Clear input field
+            updateArrayDisplay();
+        });
+    </script>
+</body>
+
+</html>

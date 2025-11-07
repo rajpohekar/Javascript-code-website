@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Comparison</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #7b2cbf;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 4px solid #5a189a;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            width: 400px;
+            text-align: center;
+            margin: 40px auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select,
+        input,
+        button {
+
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #7b2cbf;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a189a;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 16px;
+            text-align: left;
+            color: #333;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f3e9ff;
+        }
+
+        .result p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Exp4</h1>
+    </header>
+    <div class="container">
+        <h2>String Comparison</h2>
+        <input type="text" id="str1" placeholder="Enter first string">
+        <input type="text" id="str2" placeholder="Enter second string">
+        <label for="method">Choose a method:</label>
+        <select id="method">
+
+            <option value="">-- Select --</option>
+            <option value="exact">Exact Match</option>
+            <option value="caseInsensitive">Case-Insensitive Match</option>
+            <option value="length">Length Comparison</option>
+            <option value="lexico">Lexicographical Comparison</option>
+            <option value="contains">Check if One Contains Another</option>
+        </select>
+        <button onclick="compareStrings()">Compare</button>
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        function compareStrings() {
+            const str1 = document.getElementById("str1").value;
+            const str2 = document.getElementById("str2").value;
+            const method = document.getElementById("method").value;
+            const resultDiv = document.getElementById("result");
+            if (!str1 || !str2 || !method) {
+                resultDiv.innerHTML = "<p>Please enter both strings and select a method.</p > ";
+                return;
+            }
+            let result = "";
+            switch (method) {
+                case "exact":
+                    result = (str1 === str2)
+                        ? "Strings are exactly equal ✅"
+                        : "Strings are NOT exactly equal ❌";
+                    break;
+                case "caseInsensitive":
+                    result = (str1.toLowerCase() === str2.toLowerCase())
+                        ? "Strings are equal (case-insensitive) ✅"
+                        : "Strings are NOT equal (case-insensitive) ❌";
+                    break;
+                case "length":
+                    if (str1.length === str2.length) {
+                        result = `Both strings have equal length (${str1.length}). ✅`;
+                    } else {
+
+                        result = `Lengths differ: "${str1}" = ${str1.length}, "${str2}" =
+${str2.length}. ❌`;
+                    }
+                    break;
+                case "lexico":
+                    const comp = str1.localeCompare(str2);
+                    if (comp === 0) {
+                        result = "Strings are lexicographically equal ✅";
+                    } else if (comp < 0) {
+                        result = `"${str1}" comes before "${str2}" lexicographically.`;
+                    } else {
+                        result = `"${str1}" comes after "${str2}" lexicographically.`;
+                    }
+                    break;
+                case "contains":
+                    if (str1.includes(str2)) {
+                        result = `"${str1}" contains "${str2}" ✅`;
+                    } else if (str2.includes(str1)) {
+                        result = `"${str2}" contains "${str1}" ✅`;
+                    } else {
+                        result = `Neither string contains the other ❌`;
+                    }
+                    break;
+                default:
+                    result = "Invalid option selected.";
+            }
+            resultDiv.innerHTML = `<p>${result}</p>`;
+        }
+    </script>
+</body>
+
+</html>

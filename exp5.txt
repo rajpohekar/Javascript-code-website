@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Timer - Exp5</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f7fa;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: #ffffff;
+      padding: 35px 30px;
+      border-radius: 14px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+      width: 340px;
+      border: 1px solid #ccc;
+    }
+
+    h1 {
+      color: #1e3a5f;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    input[type="datetime-local"] {
+      padding: 8px;
+      width: 90%;
+      border: 1px solid #b0bec5;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #222;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #607d8b;
+      box-shadow: 0 0 4px rgba(96, 125, 139, 0.4);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      background: #1e3a5f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #3b5b8a;
+      transform: scale(1.05);
+    }
+
+    .display {
+      font-size: 1.5em;
+      font-family: "Share Tech Mono", monospace;
+      background: #f2f4f7;
+      border: 2px solid #607d8b;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      color: #1e3a5f;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 13px;
+      background: #1e3a5f;
+      color: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Print-friendly mode */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .container {
+        box-shadow: none;
+        border: 1px solid #aaa;
+      }
+
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>⏳ Countdown Timer</h1>
+
+    <label for="datetimeInput">Enter date & time:</label>
+    <input type="datetime-local" id="datetimeInput">
+
+    <div class="buttons">
+      <button onclick="submitDateTime()">Submit</button>
+      <button onclick="startTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <div id="timerDisplay" class="display">00d 00:00:00</div>
+
+    <footer>
+      <p>Developed by </p>
+    </footer>
+  </div>
+
+  <script>
+    // inlined from script.js with small fixes
+    let targetTime = null;
+    let timer = null;
+
+    function showMessage(msg, isError = false) {
+      const display = document.getElementById("timerDisplay");
+      display.textContent = msg;
+      display.style.color = isError ? "#d32f2f" : "#222";
+    }
+
+    function submitDateTime() {
+      const input = document.getElementById("datetimeInput").value;
+      if (!input) return showMessage("⚠️ Please select a date & time.", true);
+
+      targetTime = new Date(input);
+      if (targetTime < new Date()) {
+        targetTime = null;
+        return showMessage("⛔ Cannot set past time.", true);
+      }
+
+      showMessage("✅ Date set! Click Start.");
+    }
+
+    function startTimer() {
+      if (!targetTime) return showMessage("⚠️ Please submit a date first.", true);
+
+      clearInterval(timer);
+      updateDisplay();
+      timer = setInterval(updateDisplay, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      targetTime = null;
+      document.getElementById("datetimeInput").value = "";
+      showMessage("00d 00:00:00");
+    }
+
+    function updateDisplay() {
+      const now = new Date();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        return showMessage("🎉 Time’s Up!");
+      }
+
+      let totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      totalSeconds %= 86400;
+      const hours = Math.floor(totalSeconds / 3600);
+      totalSeconds %= 3600;
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+
+      showMessage(
+        `${String(days).padStart(2, "0")}d ` +
+        `${String(hours).padStart(2, "0")}:` +
+        `${String(minutes).padStart(2, "0")}:` +
+        `${String(seconds).padStart(2, "0")}`
+      );
+    }
+  </script>
+</body>
+
+</html>

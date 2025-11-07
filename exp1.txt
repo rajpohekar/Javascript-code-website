@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shape Area Calculator - Raj Pohekar</title>
+    <style>
+        :root {
+            --card-bg: #ffffff;
+            --page-bg: #f9fbfd;
+            --accent: #2563eb;
+            --accent-hover: #1e40af;
+            --muted: #6b7280;
+            --danger: #dc2626;
+            --radius: 14px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fffde7, #fff9c4);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 48px 16px;
+            color: #111827;
+        }
+
+        .wrapper {
+            width: 480px;
+            max-width: 95%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        header h1 {
+            margin: 6px 0;
+            font-size: 24px;
+            color: #111827;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 4px 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .card h3 {
+            margin: 0 0 12px 0;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        input[type=number] {
+            width: 100px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        input[type=number]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: 600;
+            text-align: center;
+            color: #111827;
+            font-size: 15px
+        }
+
+        .error {
+            color: var(--danger);
+            font-weight: 600;
+            text-align: center;
+            margin-top: 6px;
+            font-size: 14px
+        }
+
+        @media (max-width:420px) {
+            .row {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            input[type=number] {
+                width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Shape Area Calculator</h1>
+            <p class="author">Developed by <strong></strong></p>
+            <p>Enter dimensions and click Calculate. Invalid inputs will show an error message.</p>
+        </header>
+
+        <!-- Triangle card -->
+        <section class="card" id="triangleCard">
+            <h3>🔺 Triangle Area (Heron's Formula)</h3>
+            <div class="row">
+                <div>
+                    <label for="a">Side A:</label><br>
+                    <input id="a" type="number" step="any" min="0" value="0">
+                </div>
+                <div>
+                    <label for="b">Side B:</label><br>
+                    <input id="b" type="number" step="any" min="0" value="0">
+                </div>
+                <div>
+                    <label for="c">Side C:</label><br>
+                    <input id="c" type="number" step="any" min="0" value="0">
+                </div>
+                <div>
+                    <button id="calcTriangle">Calculate Triangle Area</button>
+                </div>
+                <div class="result" id="triangleResult" aria-live="polite"></div>
+                <div class="error" id="triangleError" aria-live="assertive"></div>
+            </div>
+        </section>
+
+        <!-- Rectangle card -->
+        <section class="card" id="rectangleCard">
+            <h3>⬛ Rectangle Area</h3>
+            <div class="row">
+                <div>
+                    <label for="length">Length:</label><br>
+                    <input id="length" type="number" step="any" min="0" value="0">
+                </div>
+                <div>
+                    <label for="width">Width:</label><br>
+                    <input id="width" type="number" step="any" min="0" value="0">
+                </div>
+                <div>
+                    <button id="calcRectangle">Calculate Rectangle Area</button>
+                </div>
+                <div class="result" id="rectangleResult"></div>
+                <div class="error" id="rectangleError"></div>
+            </div>
+        </section>
+
+        <!-- Circle card -->
+        <section class="card" id="circleCard">
+            <h3>⚪ Circle Area</h3>
+            <div class="row">
+                <div>
+                    <label for="radius">Radius:</label><br>
+                    <input id="radius" type="number" step="any" min="0" value="0">
+                </div>
+                <div>
+                    <button id="calcCircle">Calculate Circle Area</button>
+                </div>
+                <div class="result" id="circleResult"></div>
+                <div class="error" id="circleError"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Helper functions
+        function showResult(id, text) { document.getElementById(id).textContent = text; }
+        function showError(id, text) { document.getElementById(id).textContent = text; }
+        function clearMessages(...ids) { ids.forEach(i => showError(i, '')); }
+
+        // ---------- TRIANGLE ---------
+        document.getElementById('calcTriangle').addEventListener('click', function () {
+            const a = parseFloat(document.getElementById('a').value);
+            const b = parseFloat(document.getElementById('b').value);
+            const c = parseFloat(document.getElementById('c').value);
+            clearMessages('triangleError');
+            showResult('triangleResult', '');
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                showError('triangleError', 'Please enter numeric values for all sides.');
+                return;
+            }
+            if (a <= 0 || b <= 0 || c <= 0) {
+                showError('triangleError', 'All sides must be positive numbers.');
+                return;
+            }
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                showError('triangleError', 'Invalid triangle: sum of any two sides must be greater than the third.');
+                return;
+            }
+
+            const s = (a + b + c) / 2;
+            const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+            showResult('triangleResult', 'Area: ' + area.toFixed(2) + ' sq. units');
+        });
+
+        // ---------- RECTANGLE ----------
+        document.getElementById('calcRectangle').addEventListener('click', function () {
+            const l = parseFloat(document.getElementById('length').value);
+            const w = parseFloat(document.getElementById('width').value);
+            clearMessages('rectangleError');
+            showResult('rectangleResult', '');
+
+            if (isNaN(l) || isNaN(w)) { showError('rectangleError', 'Please enter numeric values for length and width.'); return; }
+            if (l <= 0 || w <= 0) { showError('rectangleError', 'Length and width must be positive numbers.'); return; }
+
+            const area = l * w;
+            showResult('rectangleResult', 'Area: ' + area.toFixed(2) + ' sq. units');
+        });
+
+        // ---------- CIRCLE ----------
+        document.getElementById('calcCircle').addEventListener('click', function () {
+            const r = parseFloat(document.getElementById('radius').value);
+            clearMessages('circleError');
+            showResult('circleResult', '');
+
+            if (isNaN(r)) { showError('circleError', 'Please enter a numeric radius.'); return; }
+            if (r <= 0) { showError('circleError', 'Radius must be a positive number.'); return; }
+
+            const area = Math.PI * r * r;
+            showResult('circleResult', 'Area: ' + area.toFixed(2) + ' sq. units');
+        });
+
+        // ---------- Enter key support ----------
+        ['a', 'b', 'c'].forEach(id => { document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('calcTriangle').click(); }); });
+        ['length', 'width'].forEach(id => { document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('calcRectangle').click(); }); });
+        document.getElementById('radius').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('calcCircle').click(); });
+    </script>
+</body>
+
+</html>

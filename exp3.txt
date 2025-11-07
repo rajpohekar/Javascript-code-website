@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #7b2cbf;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 4px solid #5a189a;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            width: 380px;
+            text-align: center;
+            margin: 40px auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select,
+        input,
+        button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #7b2cbf;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a189a;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 16px;
+            text-align: left;
+            color: #333;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f3e9ff;
+        }
+
+        .result p {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Exp3</h1>
+    </header>
+    <div class="container">
+        <h2>String Operations</h2>
+        <label for="operation">Choose an operation:</label>
+        <select id="operation" onchange="updateInputs()">
+            <option value="">-- Select --</option>
+            <option value="reverse">Reverse String</option>
+            <option value="replace">Replace All Characters</option>
+            <option value="replaceFirst">Replace First Occurring Character</option>
+            <option value="palindrome">Check Palindrome</option>
+        </select>
+        <div id="inputs"></div>
+        <button onclick="performOperation()">Perform Operation</button>
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        function updateInputs() {
+            const op = document.getElementById("operation").value;
+            const inputsDiv = document.getElementById("inputs");
+            inputsDiv.innerHTML = "";
+            if (op === "reverse" || op === "palindrome") {
+                inputsDiv.innerHTML = `
+<input type="text" id="mainString" placeholder="Enter a string">
+`;
+            } else if (op === "replace" || op === "replaceFirst") {
+                inputsDiv.innerHTML = `
+<input type="text" id="mainString" placeholder="Enter a string">
+<input type="text" id="oldChar" placeholder="Character to replace">
+<input type="text" id="newChar" placeholder="Replace with">
+`;
+            }
+        }
+
+        function performOperation() {
+            const op = document.getElementById("operation").value;
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "";
+            if (!op) {
+                resultDiv.innerHTML = "<p>Please select an operation.</p>";
+                return;
+            }
+            const str = document.getElementById("mainString")?.value;
+            if (!str) {
+                resultDiv.innerHTML = "<p>Please enter a string.</p>";
+                return;
+            }
+
+            if (op === "reverse") {
+                const reversed = str.split("").reverse().join("");
+                resultDiv.innerHTML = `<p>Reversed String: ${reversed}</p>`;
+            }
+            else if (op === "replace") {
+                const oldChar = document.getElementById("oldChar").value;
+                const newChar = document.getElementById("newChar").value;
+                if (!oldChar) {
+                    resultDiv.innerHTML = "<p>Please enter a character to replace.</p>";
+                    return;
+                }
+                const replaced = str.split(oldChar).join(newChar);
+                resultDiv.innerHTML = `<p>Modified String: ${replaced}</p>`;
+            }
+            else if (op === "replaceFirst") {
+                const oldChar = document.getElementById("oldChar").value;
+                const newChar = document.getElementById("newChar").value;
+                if (!oldChar) {
+                    resultDiv.innerHTML = "<p>Please enter a character to replace.</p>";
+                    return;
+                }
+                const firstReplace = str.replace(oldChar, newChar); // replace only the first occurrence
+                resultDiv.innerHTML = `<p>Modified String (First Occurrence): ${firstReplace}</p>`;
+            }
+            else if (op === "palindrome") {
+                const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+                const reversed = cleaned.split("").reverse().join("");
+                if (cleaned === reversed) {
+                    resultDiv.innerHTML = `<p>"${str}" is a Palindrome ✅</p>`;
+                } else {
+                    resultDiv.innerHTML = `<p>"${str}" is NOT a Palindrome ❌</p>`;
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

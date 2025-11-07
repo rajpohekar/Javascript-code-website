@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 4px solid #2980b9;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #f1c40f;
+        }
+
+        header p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #ecf0f1;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 420px;
+            text-align: center;
+            margin: 40px auto;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            text-align: center;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #2980b9;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            background: #2980b9;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #1f6391;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #2c3e50;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f4f6f7;
+            text-align: left;
+            min-height: 60px;
+            border: 1px solid #ddd;
+        }
+
+        .highlight {
+            color: #2980b9;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Exp6</h1>
+    </header>
+    <div class="container">
+        <h2>Array Operations</h2>
+        <!-- Input for the array size -->
+        <input type="number" id="arraySize" placeholder="Enter array size" min="1">
+        <button onclick="setArraySize()">Set Array Size</button>
+        <input type="text" id="element" placeholder="Enter element">
+        <button onclick="addElement()">Add Element</button>
+        <button onclick="removeElement()">Remove Element</button>
+        <button onclick="checkElement()">Check Element</button>
+        <button onclick="emptyArray()">Empty Array</button>
+        <div class="result" id="result">Array: []</div>
+    </div>
+    <script>
+        let arr = [];
+        let maxSize = 0;
+        function setArraySize() {
+            const sizeInput = document.getElementById("arraySize").value.trim();
+            if (sizeInput && !isNaN(sizeInput) && sizeInput > 0) {
+                maxSize = parseInt(sizeInput);
+                arr = []; // Clear the array when the size is set
+                displayArray(`Array size set to ${maxSize}.`);
+            } else {
+                displayArray("Please enter a valid array size.");
+            }
+            document.getElementById("arraySize").value = "";
+        }
+
+        // Function to display the array
+        function displayArray(message = "") {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `${message}<br><br>Array: <span class="highlight">[ ${arr.join(", ")} ]</span>`;
+        }
+
+        // Function to add an element
+        function addElement() {
+            const element = document.getElementById("element").value.trim();
+            if (arr.length < maxSize) {
+                if (element) {
+                    arr.push(element);
+                    displayArray(`✅ Added "${element}"`);
+                } else {
+                    displayArray("Please enter a valid element.");
+                }
+            } else {
+                displayArray(`⚠ Cannot add more elements. Array size is ${maxSize}.`);
+            }
+            document.getElementById("element").value = "";
+        }
+
+        // Function to remove an element
+        function removeElement() {
+            const element = document.getElementById("element").value.trim();
+            if (arr.includes(element)) {
+                arr = arr.filter(e => e !== element);
+                displayArray(`❌ Removed "${element}"`);
+            } else {
+                displayArray(`⚠ Element "${element}" not found in array.`);
+            }
+            document.getElementById("element").value = "";
+        }
+
+        // Function to check if an element exists
+        function checkElement() {
+            const element = document.getElementById("element").value.trim();
+            if (arr.includes(element)) {
+                displayArray(`🔎 Array contains "${element}".`);
+            } else {
+                displayArray(`🔎 Array does not contain "${element}".`);
+            }
+            document.getElementById("element").value = "";
+        }
+
+        // Function to empty the array
+        function emptyArray() {
+            arr = [];
+            displayArray("Array emptied!");
+        }
+    </script>
+</body>
+
+</html>
